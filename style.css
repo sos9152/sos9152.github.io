@@ -270,3 +270,29 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .contact-in, :root:not([data-theme="light"]) .hero { box-shadow: inset 0 0 0 1px rgba(238, 241, 236, .08); }
 }
+
+/* 대표 프로젝트 카드 */
+.card.featured {
+  grid-column: 1 / -1; padding: 1.8rem;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: linear-gradient(135deg, var(--accent-soft), transparent 55%), var(--surface);
+}
+.card.featured h3 { font-size: 1.3rem; }
+.badge { font-size: .75rem; font-weight: 600; padding: .15rem .7rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: .8rem 0 .2rem; counter-reset: none; }
+.flow li {
+  position: relative; display: flex; flex-direction: column; gap: .15rem;
+  padding: .9rem 1rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
+}
+.flow li + li::before {
+  content: "→"; position: absolute; left: -.68rem; top: 50%; transform: translate(-50%, -50%);
+  color: var(--accent); font-weight: 700;
+}
+.flow .step { font-family: var(--mono); font-size: .72rem; color: var(--accent); }
+.flow strong { font-size: .98rem; }
+.flow .when { font-size: .78rem; }
+@media (max-width: 900px) {
+  .flow { grid-template-columns: 1fr; gap: 1.1rem; }
+  .flow li + li::before { content: "↓"; left: 1.2rem; top: -.55rem; transform: translate(-50%, -50%); }
+}
+@media (max-width: 600px) { .card.featured { padding: 1.4rem; } }

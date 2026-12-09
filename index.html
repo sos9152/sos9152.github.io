@@ -140,6 +140,21 @@
         <button type="button" data-filter="maint">유지보수</button>
       </div>
       <ol class="cards">
+        <!-- 대표 프로젝트: PoC부터 납품·운영까지 이어서 맡은 건. 가로 전체 폭으로 맨 앞에 표시 -->
+        <li class="card featured" data-cat="tanium poc maint">
+          <div class="card-top">
+            <span class="client">A 엔터사</span>
+            <span class="badge">PoC부터 납품·운영까지 직접 수행</span>
+          </div>
+          <h3>Tanium 도입 전 과정: PoC → 납품 → 유지보수</h3>
+          <p class="period"><span>2026.04 – 현재</span><span class="dur" data-from="2026-04" data-to=""></span></p>
+          <ol class="flow">
+            <li><span class="step">01</span><strong>PoC 진행</strong><span class="when">2026.04 – 2026.06</span></li>
+            <li><span class="step">02</span><strong>납품·구축</strong><span class="when">2026.06</span></li>
+            <li><span class="step">03</span><strong>유지보수·기술 지원</strong><span class="when">2026.06 – 현재</span></li>
+          </ol>
+          <ul class="chips"><li>PoC</li><li>납품·구축</li><li>유지보수</li><li>기술 지원</li></ul>
+        </li>
         <li class="card" data-cat="tanium poc">
           <div class="card-top">
             <span class="client">C 은행</span>
@@ -156,24 +171,6 @@
           </div>
           <h3>Tanium PoC 진행</h3>
           <p class="period"><span>2026.11 – 현재</span><span class="dur" data-from="2026-11" data-to=""></span></p>
-          <ul class="chips"><li>PoC</li><li>기술 지원</li></ul>
-        </li>
-        <li class="card" data-cat="tanium maint">
-          <div class="card-top">
-            <span class="client">A 엔터사</span>
-            <span class="field">Security</span>
-          </div>
-          <h3>Tanium 납품 및 유지보수</h3>
-          <p class="period"><span>2026.06 – 현재</span><span class="dur" data-from="2026-06" data-to=""></span></p>
-          <ul class="chips"><li>납품·구축</li><li>유지보수</li><li>기술 지원</li></ul>
-        </li>
-        <li class="card" data-cat="tanium poc">
-          <div class="card-top">
-            <span class="client">A 엔터사</span>
-            <span class="field">Security</span>
-          </div>
-          <h3>Tanium PoC</h3>
-          <p class="period"><span>2026.04 – 2026.06</span><span class="dur" data-from="2026-04" data-to="2026-06"></span></p>
           <ul class="chips"><li>PoC</li><li>기술 지원</li></ul>
         </li>
         <li class="card" data-cat="tanium maint">
@@ -250,7 +247,7 @@
         <h2>함께 일할 기회를 찾고 있다면<br>편하게 연락 주세요.</h2>
         <div class="hero-cta">
           <a class="btn primary" href="mailto:sos6258sos@naver.com">sos6258sos@naver.com</a>
-          <a class="btn ghost" href="https://github.com/sos9152" rel="noopener">GitHub</a>
+          <a class="btn ghost" id="tel" href="#contact">전화번호 보기</a>
         </div>
       </div>
     </section>

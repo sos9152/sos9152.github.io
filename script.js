@@ -74,6 +74,12 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // 전화번호: 자동 수집을 줄이려고 HTML에 그대로 적지 않고 여기서 조립
+  var tel = ['010', '6258', '9152'];
+  var telLink = document.getElementById('tel');
+  telLink.textContent = tel.join('-');
+  telLink.href = 'tel:' + tel.join('');
+
   // 섹션이 화면에 들어오면 나타나기
   if (hasIO) {
     var io = new IntersectionObserver(function (entries) {
