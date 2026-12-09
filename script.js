@@ -74,6 +74,34 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // 이메일: 누르면 메일 앱을 열지 않고 주소만 복사
+  var toast = document.querySelector('.toast');
+  var toastTimer;
+  function notify(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.dataset.copy;
+      var done = function () { notify('이메일 주소를 복사했습니다'); };
+      var fail = function () { notify(fallbackCopy(text) ? '이메일 주소를 복사했습니다' : text); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fail);
+      else fail();
+    });
+  });
+
   // 전화번호: 자동 수집을 줄이려고 HTML에 그대로 적지 않고 여기서 조립
   var tel = ['010', '6258', '9152'];
   var telLink = document.getElementById('tel');
