@@ -47,6 +47,19 @@
   document.getElementById('stat-career').textContent = label(total).trim();
   document.getElementById('stat-projects').textContent = document.querySelectorAll('.card').length + '건';
 
+  // 고객사 수: 카드의 고객사 표기(예: "A 은행")가 서로 다른 것만 셈
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+  var clients = {};
+  cards.forEach(function (c) { clients[c.querySelector('.client').textContent.trim()] = true; });
+  document.getElementById('stat-clients').textContent = Object.keys(clients).length + '곳';
+
+  // Tanium PoC 건수: 분류에 tanium과 poc가 모두 있는 카드
+  var poc = cards.filter(function (c) {
+    var cat = ' ' + c.dataset.cat + ' ';
+    return cat.indexOf(' tanium ') !== -1 && cat.indexOf(' poc ') !== -1;
+  }).length;
+  document.getElementById('stat-poc').textContent = poc + '건';
+
   // 프로젝트 분류 버튼
   var buttons = document.querySelectorAll('.filters button');
   buttons.forEach(function (btn) {
