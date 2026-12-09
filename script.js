@@ -32,8 +32,10 @@
 
   // 프로젝트 카드마다 기간 표시
   document.querySelectorAll('.dur').forEach(function (el) {
-    var n = toIndex(el.dataset.to) - toIndex(el.dataset.from) + 1;
-    el.textContent = label(n).trim();
+    // 끝난 프로젝트는 시작·끝 달을 모두 세고, 진행 중이면 지난 달 수만 셈 (이번 달 시작이면 "진행 중")
+    var ongoing = !el.dataset.to;
+    var n = toIndex(el.dataset.to) - toIndex(el.dataset.from) + (ongoing ? 0 : 1);
+    el.textContent = n < 1 ? '진행 중' : label(n).trim();
   });
 
   // 총 경력: 경력 기간을 달 단위로 합치되 겹치는 달은 한 번만 셈
