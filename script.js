@@ -41,6 +41,7 @@
   // 총 경력: 경력 기간을 달 단위로 합치되 겹치는 달은 한 번만 셈
   var months = {};
   document.querySelectorAll('.timeline li').forEach(function (li) {
+    if (!li.dataset.from) return; // 군 복무 등 경력이 아닌 항목은 제외
     for (var i = toIndex(li.dataset.from); i <= toIndex(li.dataset.to); i++) months[i] = true;
   });
   var total = Object.keys(months).length;
@@ -74,7 +75,7 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // 이메일: 누르면 메일 앱을 열지 않고 주소만 복사
+  // 이메일·전화번호: 누르면 앱을 열지 않고 내용만 복사
   var toast = document.querySelector('.toast');
   var toastTimer;
   function notify(msg) {
@@ -95,8 +96,9 @@
   document.querySelectorAll('.copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = btn.dataset.copy;
-      var done = function () { notify('이메일 주소를 복사했습니다'); };
-      var fail = function () { notify(fallbackCopy(text) ? '이메일 주소를 복사했습니다' : text); };
+      var msg = (btn.dataset.what || '내용') + '를 복사했습니다';
+      var done = function () { notify(msg); };
+      var fail = function () { notify(fallbackCopy(text) ? msg : text); };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fail);
       else fail();
     });
@@ -104,9 +106,8 @@
 
   // 전화번호: 자동 수집을 줄이려고 HTML에 그대로 적지 않고 여기서 조립
   var tel = ['010', '6258', '9152'];
-  var telLink = document.getElementById('tel');
-  telLink.textContent = tel.join('-');
-  telLink.href = 'tel:' + tel.join('');
+  var telBtn = document.getElementById('tel');
+  telBtn.textContent = telBtn.dataset.copy = tel.join('-');
 
   // 섹션이 화면에 들어오면 나타나기
   if (hasIO) {

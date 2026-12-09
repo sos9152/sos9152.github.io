@@ -76,7 +76,7 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="k">이름</span><span class="v">이윤재</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span class="k">현재</span><span class="v">이테크시스템 · 시스템 엔지니어</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span class="k">학력</span><span class="v">한양공업고등학교 졸업</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="k">이메일</span><span class="v"><button type="button" class="copy link" data-copy="sos6258sos@naver.com" title="눌러서 주소 복사">sos6258sos@naver.com</button></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="k">이메일</span><span class="v"><button type="button" class="copy link" data-what="이메일 주소" data-copy="sos6258sos@naver.com" title="눌러서 주소 복사">sos6258sos@naver.com</button></span></li>
         </ul>
       </div>
     </section>
@@ -87,8 +87,8 @@
       <div class="skills">
         <div class="skill">
           <h3>Endpoint Management</h3>
-          <ul class="chips strong"><li>Tanium</li></ul>
-          <p>PoC 설계·진행, 납품·구축, 운영 유지보수</p>
+          <ul class="chips strong"><li>Tanium Cloud</li><li>Tanium On-prem</li></ul>
+          <p>PoC 설계·진행, 납품·구축, 운영 유지보수 (클라우드·설치형 모두)</p>
         </div>
         <div class="skill">
           <h3>OS</h3>
@@ -122,6 +122,12 @@
           <h3>자이온</h3>
           <p class="desc">시스템 엔지니어 · Tanium 유지보수, Windows 11 업그레이드 지원</p>
         </li>
+        <!-- 군 복무: data-from이 없어 총 경력 계산에서 빠짐 -->
+        <li class="mil">
+          <p class="when">2024.02 – 2025.08</p>
+          <h3>군 복무</h3>
+          <p class="desc">병역 의무 이행 · 전역</p>
+        </li>
         <li data-from="2021-11" data-to="2024-02">
           <p class="when">2021.11 – 2024.02</p>
           <h3>자이온</h3>
@@ -136,83 +142,85 @@
       <div class="filters" role="group" aria-label="프로젝트 분류">
         <button type="button" class="on" data-filter="all">전체</button>
         <button type="button" data-filter="tanium">Tanium</button>
+        <button type="button" data-filter="cloud">Cloud</button>
+        <button type="button" data-filter="onprem">On-prem</button>
         <button type="button" data-filter="poc">PoC</button>
         <button type="button" data-filter="maint">유지보수</button>
       </div>
       <ol class="cards">
         <!-- 대표 프로젝트: PoC부터 납품·운영까지 이어서 맡은 건. 가로 전체 폭으로 맨 앞에 표시 -->
-        <li class="card featured" data-cat="tanium poc maint">
+        <li class="card featured" data-cat="tanium cloud poc maint">
           <div class="card-top">
             <span class="client">A 엔터사</span>
             <span class="badge">PoC부터 납품·운영까지 직접 수행</span>
           </div>
-          <h3>Tanium 도입 전 과정: PoC → 납품 → 유지보수</h3>
+          <h3>Tanium Cloud 도입 전 과정: PoC → 납품 → 유지보수</h3>
           <p class="period"><span>2026.04 – 현재</span><span class="dur" data-from="2026-04" data-to=""></span></p>
           <ol class="flow">
             <li><span class="step">01</span><strong>PoC 진행</strong><span class="when">2026.04 – 2026.06</span></li>
             <li><span class="step">02</span><strong>납품·구축</strong><span class="when">2026.06</span></li>
             <li><span class="step">03</span><strong>유지보수·기술 지원</strong><span class="when">2026.06 – 현재</span></li>
           </ol>
-          <ul class="chips"><li>PoC</li><li>납품·구축</li><li>유지보수</li><li>기술 지원</li></ul>
+          <ul class="chips"><li class="deploy">Tanium Cloud</li><li>PoC</li><li>납품·구축</li><li>유지보수</li><li>기술 지원</li></ul>
         </li>
-        <li class="card" data-cat="tanium poc">
+        <li class="card" data-cat="tanium onprem poc">
           <div class="card-top">
             <span class="client">C 은행</span>
-            <span class="field">Security</span>
+            <span class="field">Tanium On-prem</span>
           </div>
           <h3>Tanium PoC 지원</h3>
           <p class="period"><span>2026.12 – 현재</span><span class="dur" data-from="2026-12" data-to=""></span></p>
           <ul class="chips"><li>PoC</li><li>기술 지원</li></ul>
         </li>
-        <li class="card" data-cat="tanium poc">
+        <li class="card" data-cat="tanium onprem poc">
           <div class="card-top">
             <span class="client">B 은행</span>
-            <span class="field">Security</span>
+            <span class="field">Tanium On-prem</span>
           </div>
           <h3>Tanium PoC 진행</h3>
           <p class="period"><span>2026.11 – 현재</span><span class="dur" data-from="2026-11" data-to=""></span></p>
           <ul class="chips"><li>PoC</li><li>기술 지원</li></ul>
         </li>
-        <li class="card" data-cat="tanium maint">
+        <li class="card" data-cat="tanium onprem maint">
           <div class="card-top">
             <span class="client">A 거래소</span>
-            <span class="field">Security</span>
+            <span class="field">Tanium On-prem</span>
           </div>
           <h3>Tanium 유지보수</h3>
           <p class="period"><span>2025.09 – 2025.11</span><span class="dur" data-from="2025-09" data-to="2025-11"></span></p>
           <ul class="chips"><li>유지보수</li><li>기술 지원</li></ul>
         </li>
-        <li class="card" data-cat="tanium">
+        <li class="card" data-cat="tanium onprem">
           <div class="card-top">
             <span class="client">A 게임사</span>
-            <span class="field">Security</span>
+            <span class="field">Tanium On-prem</span>
           </div>
           <h3>Tanium Windows 11 업그레이드</h3>
           <p class="period"><span>2025.09 – 2025.11</span><span class="dur" data-from="2025-09" data-to="2025-11"></span></p>
           <ul class="chips"><li>OS 마이그레이션</li><li>기술 지원</li></ul>
         </li>
-        <li class="card" data-cat="tanium poc">
+        <li class="card" data-cat="tanium onprem poc">
           <div class="card-top">
             <span class="client">A 통신사</span>
-            <span class="field">Security</span>
+            <span class="field">Tanium On-prem</span>
           </div>
           <h3>Tanium PoC</h3>
           <p class="period"><span>2023.08 – 2023.11</span><span class="dur" data-from="2023-08" data-to="2023-11"></span></p>
           <ul class="chips"><li>PoC</li><li>기술 지원</li></ul>
         </li>
-        <li class="card" data-cat="tanium poc">
+        <li class="card" data-cat="tanium onprem poc">
           <div class="card-top">
             <span class="client">A 은행</span>
-            <span class="field">Security</span>
+            <span class="field">Tanium On-prem</span>
           </div>
           <h3>Tanium PoC</h3>
           <p class="period"><span>2023.06 – 2023.08</span><span class="dur" data-from="2023-06" data-to="2023-08"></span></p>
           <ul class="chips"><li>PoC</li><li>기술 지원</li></ul>
         </li>
-        <li class="card" data-cat="tanium maint">
+        <li class="card" data-cat="tanium onprem maint">
           <div class="card-top">
             <span class="client">A 게임사</span>
-            <span class="field">Security</span>
+            <span class="field">Tanium On-prem</span>
           </div>
           <h3>Tanium 유지보수</h3>
           <p class="period"><span>2023.03 – 2024.02</span><span class="dur" data-from="2023-03" data-to="2024-02"></span></p>
@@ -246,8 +254,8 @@
         <span class="num">05</span>
         <h2>함께 일할 기회를 찾고 있다면<br>편하게 연락 주세요.</h2>
         <div class="hero-cta">
-          <button type="button" class="btn primary copy" data-copy="sos6258sos@naver.com" title="눌러서 주소 복사">sos6258sos@naver.com</button>
-          <a class="btn ghost" id="tel" href="#contact">전화번호 보기</a>
+          <button type="button" class="btn primary copy" data-what="이메일 주소" data-copy="sos6258sos@naver.com" title="눌러서 주소 복사">sos6258sos@naver.com</button>
+          <button type="button" class="btn ghost copy" id="tel" data-what="전화번호" title="눌러서 번호 복사">전화번호 보기</button>
         </div>
       </div>
     </section>

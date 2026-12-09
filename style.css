@@ -312,3 +312,10 @@ button.btn { border: 0; font-family: inherit; cursor: pointer; }
   transition: opacity .2s, transform .2s;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* 경력 타임라인의 군 복무: 회사와 구분되게 흐리게 */
+.timeline li.mil::before { border-style: dashed; border-color: var(--muted); }
+.timeline li.mil h3 { font-size: 1.05rem; color: var(--muted); }
+
+/* Tanium 배포 형태 표시 */
+.chips li.deploy { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
